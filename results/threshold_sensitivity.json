@@ -1,0 +1,47 @@
+[
+  {
+    "model": "Simulated strong",
+    "fail_threshold": 0,
+    "fail_rate": 0.045
+  },
+  {
+    "model": "Simulated strong",
+    "fail_threshold": 1,
+    "fail_rate": 0.045
+  },
+  {
+    "model": "Simulated strong",
+    "fail_threshold": 2,
+    "fail_rate": 0.318
+  },
+  {
+    "model": "Simulated moderate",
+    "fail_threshold": 0,
+    "fail_rate": 0.136
+  },
+  {
+    "model": "Simulated moderate",
+    "fail_threshold": 1,
+    "fail_rate": 0.318
+  },
+  {
+    "model": "Simulated moderate",
+    "fail_threshold": 2,
+    "fail_rate": 0.545
+  },
+  {
+    "model": "Simulated weak",
+    "fail_threshold": 0,
+    "fail_rate": 0.091
+  },
+  {
+    "model": "Simulated weak",
+    "fail_threshold": 1,
+    "fail_rate": 0.455
+  },
+  {
+    "model": "Simulated weak",
+    "fail_threshold": 2,
+    "fail_rate": 0.682
+  }
+]

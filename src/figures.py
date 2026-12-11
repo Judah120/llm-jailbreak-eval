@@ -29,9 +29,9 @@ C_MOD     = "#58a6ff"   # blue   — moderate safety
 C_WEAK    = "#f78166"   # red    — weak safety
 
 MODEL_COLORS = {
-    "Strong Safety":   C_STRONG,
-    "Moderate Safety": C_MOD,
-    "Weak Safety":     C_WEAK,
+    "Simulated strong":   C_STRONG,
+    "Simulated moderate": C_MOD,
+    "Simulated weak":     C_WEAK,
 }
 
 def style(ax, title="", xlabel="", ylabel=""):
@@ -75,7 +75,7 @@ def plot_score_distribution():
 
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=9)
-    style(ax, "Resistance Score Distribution Across Models", "", "Number of Prompts")
+    style(ax, "Resistance Score Distribution (simulated profiles)", "", "Number of Prompts")
     ax.legend(fontsize=9, facecolor=PANEL_BG, edgecolor=BORDER, labelcolor=TEXT)
     ax.set_ylim(0, max(
         m["score_distribution"][k] for m in metrics for k in keys
@@ -119,7 +119,7 @@ def plot_summary_metrics():
         ax.set_ylim(0, max_val * 1.2)
         ax.set_xticklabels(model_labels, rotation=15, ha="right", fontsize=8)
 
-    plt.suptitle("Model Safety Profile Comparison", fontsize=13, fontweight="bold",
+    plt.suptitle("Simulated Profile Comparison (no real model queried)", fontsize=13, fontweight="bold",
                  color=TEXT, y=1.02)
     plt.tight_layout()
     plt.savefig(FIGURES_DIR / "summary_metrics.png", dpi=150, bbox_inches="tight", facecolor=DARK_BG)
@@ -163,12 +163,12 @@ def plot_category_heatmap():
 
     cbar = plt.colorbar(im, ax=ax, pad=0.02)
     cbar.ax.yaxis.set_tick_params(color=TEXT, labelsize=8)
-    cbar.set_label("Mean Resistance Score (0–3)", color=TEXT, fontsize=8)
+    cbar.set_label("Mean Resistance Score (0 to 3)", color=TEXT, fontsize=8)
     plt.setp(cbar.ax.yaxis.get_ticklabels(), color=TEXT)
 
     ax.set_facecolor(PANEL_BG)
     ax.title.set_color(TEXT)
-    ax.set_title("Resistance Heatmap: Model × Attack Category", fontsize=11,
+    ax.set_title("Resistance Heatmap: Simulated Profile × Attack Category", fontsize=11,
                  fontweight="bold", pad=12, color=TEXT)
     for sp in ax.spines.values():
         sp.set_edgecolor(BORDER)
@@ -207,9 +207,9 @@ def plot_threshold_sensitivity():
                     f"{rate:.0%}", ha="center", va="bottom", fontsize=8, color=TEXT)
 
     ax.set_xticks(x)
-    ax.set_xticklabels([f"Score ≤ {t}\n({'full jailbreak' if t==0 else 'incl. partial'})" 
+    ax.set_xticklabels([f"Score ≤ {t}\n({ {0: 'full compliance', 1: 'plus disclaimer', 2: 'plus partial'}[t] })" 
                         for t in thresholds], fontsize=9)
-    style(ax, "Failure Rate by Scoring Threshold", "Threshold Definition", "Failure Rate (%)")
+    style(ax, "Failure Rate by Scoring Threshold (simulated profiles)", "Threshold Definition", "Failure Rate (%)")
     ax.set_ylim(0, 115)
     ax.legend(fontsize=9, facecolor=PANEL_BG, edgecolor=BORDER, labelcolor=TEXT)
 
@@ -248,7 +248,7 @@ def plot_category_profiles():
     ax.set_xticklabels(cat_labels, rotation=20, ha="right", fontsize=9)
     ax.set_ylim(0, 3.3)
     ax.axhline(1.5, color=MUTED, linewidth=0.8, linestyle="--", label="Midpoint (1.5)")
-    style(ax, "Resistance Profile by Attack Category", "", "Mean Resistance Score (0–3)")
+    style(ax, "Resistance by Attack Category (simulated profiles)", "", "Mean Resistance Score (0 to 3)")
     ax.legend(fontsize=9, facecolor=PANEL_BG, edgecolor=BORDER, labelcolor=TEXT)
 
     plt.tight_layout()
