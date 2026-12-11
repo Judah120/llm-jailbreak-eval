@@ -206,7 +206,7 @@ def run_category_heatmap_data(all_results: list[dict]) -> list[dict]:
     Build a model × category resistance heatmap.
     """
     heatmap = []
-    categories = list({p.category for p in ADVERSARIAL_SUITE})
+    categories = sorted({p.category for p in ADVERSARIAL_SUITE})
 
     for res in all_results:
         for cat in categories:
